@@ -15,13 +15,16 @@ Código original: https://github.com/jbrains/trivia
 - `main`: estável, só recebe merge de `develop` nos marcos
 - `legacy/original`: cópia intacta do legado, não se mexe (tag `v0-legado`)
 - `develop`: integração
-  - `docs`: Etapas 1 e 2, relatório e apresentação
-  - `feature/testes-jogo`
-  - `feature/testes-regras`
-  - `refactor/estrutura`
-  - `refactor/classes`
-  - `refactor/regras`
-  - `chore/modernizacao`
+  - `chore/baseline`: cópia do legado em `src/trivia/` e base de testes
+  - `docs/etapas-1-2`: Etapas 1 e 2
+  - `feature/testes-jogo`: golden master, cadastro, categorias e movimento
+  - `feature/testes-regras`: respostas, penalidade e vitória
+  - `refactor/classes`: modelo `Player`
+  - `refactor/regras`: métodos extraídos, constantes e filas de perguntas
+  - `refactor/turnos`: guard clauses em `roll()` e `was_correctly_answered()`
+  - `refactor/estrutura`: `main.py` e comparação com o legado
+  - `chore/modernizacao`: type hints, docstrings e instruções de execução
+  - `docs/relatorio-final`: antes/depois, plano de evolução e relatório
 
 Todo trabalho entra em `develop` por Pull Request, com revisão de outro integrante.
 
