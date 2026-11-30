@@ -65,3 +65,57 @@ class TestWrongAnswer(unittest.TestCase):
             "Question was incorrectly answered",
             "Ana was sent to the penalty box",
         ])
+
+
+class TestPenaltyBox(unittest.TestCase):
+    def setUp(self):
+        self.game = new_game("Ana", "Bia")
+        self.game.in_penalty_box[0] = True
+
+    def test_even_roll_keeps_player_in_penalty_box(self):
+        with quiet():
+            self.game.roll(2)
+        self.assertFalse(self.game.is_getting_out_of_penalty_box)
+        self.assertEqual(self.game.places[0], 0)
+
+    def test_even_roll_asks_no_question(self):
+        with quiet():
+            self.game.roll(2)
+        self.assertEqual(len(self.game.pop_questions), 50)
+
+    def test_odd_roll_lets_player_leave_and_move(self):
+        with quiet():
+            self.game.roll(1)
+        self.assertTrue(self.game.is_getting_out_of_penalty_box)
+        self.assertEqual(self.game.places[0], 1)
+
+    def test_correct_answer_after_even_roll_gives_no_coin(self):
+        with quiet():
+            self.game.roll(2)
+            result = self.game.was_correctly_answered()
+        self.assertTrue(result)
+        self.assertEqual(self.game.purses[0], 0)
+        self.assertEqual(self.game.current_player, 1)
+
+    def test_correct_answer_after_odd_roll_gives_coin(self):
+        with quiet():
+            self.game.roll(1)
+            self.game.was_correctly_answered()
+        self.assertEqual(self.game.purses[0], 1)
+        self.assertEqual(self.game.current_player, 1)
+
+    def test_exit_message_uses_correct_spelling(self):
+        with quiet():
+            self.game.roll(1)
+        captured = StringIO()
+        with redirect_stdout(captured):
+            self.game.was_correctly_answered()
+        # No legado, esta mensagem é "correct" e a do turno normal é "corrent".
+        self.assertEqual(captured.getvalue().splitlines()[0], "Answer was correct!!!!")
+
+    def test_player_stays_flagged_after_leaving_penalty_box(self):
+        # Comportamento do legado: a flag nunca é limpa. Documentado, não alterado.
+        with quiet():
+            self.game.roll(1)
+            self.game.was_correctly_answered()
+        self.assertTrue(self.game.in_penalty_box[0])
