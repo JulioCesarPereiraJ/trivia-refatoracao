@@ -34,3 +34,34 @@ class TestCorrectAnswer(unittest.TestCase):
             "Answer was corrent!!!!",
             "Ana now has 1 Gold Coins.",
         ])
+
+
+class TestWrongAnswer(unittest.TestCase):
+    def test_wrong_answer_sends_player_to_penalty_box(self):
+        game = new_game("Ana", "Bia")
+        with quiet():
+            game.wrong_answer()
+        self.assertTrue(game.in_penalty_box[0])
+        self.assertFalse(game.in_penalty_box[1])
+
+    def test_wrong_answer_advances_turn(self):
+        game = new_game("Ana", "Bia")
+        with quiet():
+            game.wrong_answer()
+        self.assertEqual(game.current_player, 1)
+
+    def test_wrong_answer_means_game_continues(self):
+        game = new_game("Ana", "Bia")
+        with quiet():
+            result = game.wrong_answer()
+        self.assertTrue(result)
+
+    def test_wrong_answer_output(self):
+        game = new_game("Ana", "Bia")
+        captured = StringIO()
+        with redirect_stdout(captured):
+            game.wrong_answer()
+        self.assertEqual(captured.getvalue().splitlines(), [
+            "Question was incorrectly answered",
+            "Ana was sent to the penalty box",
+        ])
