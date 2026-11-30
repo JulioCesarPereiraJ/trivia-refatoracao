@@ -119,3 +119,26 @@ class TestPenaltyBox(unittest.TestCase):
             self.game.roll(1)
             self.game.was_correctly_answered()
         self.assertTrue(self.game.in_penalty_box[0])
+
+
+class TestWinning(unittest.TestCase):
+    def test_sixth_coin_ends_the_game(self):
+        game = new_game("Ana", "Bia")
+        game.purses[0] = 5  # definir DEPOIS de add()
+        with quiet():
+            result = game.was_correctly_answered()
+        self.assertFalse(result)
+
+    def test_fifth_coin_does_not_end_the_game(self):
+        game = new_game("Ana", "Bia")
+        game.purses[0] = 4
+        with quiet():
+            result = game.was_correctly_answered()
+        self.assertTrue(result)
+
+    def test_turn_still_advances_when_someone_wins(self):
+        game = new_game("Ana", "Bia")
+        game.purses[0] = 5
+        with quiet():
+            game.was_correctly_answered()
+        self.assertEqual(game.current_player, 1)
