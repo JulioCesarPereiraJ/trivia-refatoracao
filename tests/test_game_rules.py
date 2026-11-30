@@ -142,3 +142,19 @@ class TestWinning(unittest.TestCase):
         with quiet():
             game.was_correctly_answered()
         self.assertEqual(game.current_player, 1)
+
+
+class TestTurnRotation(unittest.TestCase):
+    def test_turn_returns_to_first_player_after_wrong_answers(self):
+        game = new_game("Ana", "Bia", "Caio")
+        with quiet():
+            for _ in range(3):
+                game.wrong_answer()
+        self.assertEqual(game.current_player, 0)
+
+    def test_turn_returns_to_first_player_after_correct_answers(self):
+        game = new_game("Ana", "Bia", "Caio")
+        with quiet():
+            for _ in range(3):
+                game.was_correctly_answered()
+        self.assertEqual(game.current_player, 0)
