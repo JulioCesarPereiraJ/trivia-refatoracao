@@ -9,6 +9,7 @@ from io import StringIO
 from pathlib import Path
 
 from trivia.game import Game
+from trivia.main import play
 
 REFERENCE = Path(__file__).resolve().parent.parent / "reference"
 WRONG_ANSWER = 7
@@ -28,20 +29,15 @@ def load_sequences():
             current = line
     return sequences["1-6"], sequences["0-9"]
 
+def scripted(values):
+    iterator = iter(values)
+    return lambda: next(iterator)
 
 def play_scripted_game(rolls, answers):
     game = Game()
     for name in ("Chet", "Pat", "Sue"):
         game.add(name)
-    for roll, answer in zip(rolls, answers):
-        game.roll(roll)
-        if answer == WRONG_ANSWER:
-            not_a_winner = game.wrong_answer()
-        else:
-            not_a_winner = game.was_correctly_answered()
-        if not not_a_winner:
-            break
-
+    play(game, next_roll=scripted(rolls), answers_wrong=scripted(answer == WRONG_ANSWER for answer in answers))
 
 class TestGoldenMaster(unittest.TestCase):
     def test_output_matches_reference(self):
