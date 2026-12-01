@@ -10,21 +10,21 @@ class TestMovement(unittest.TestCase):
         game = new_game("Ana", "Bia")
         with quiet():
             game.roll(4)
-        self.assertEqual(game.places[0], 4)
+        self.assertEqual(game.players[0].position, 4)
 
     def test_board_wraps_after_position_eleven(self):
         game = new_game("Ana", "Bia")
-        game.places[0] = 10
+        game.players[0].position = 10
         with quiet():
             game.roll(3)
-        self.assertEqual(game.places[0], 1)
+        self.assertEqual(game.players[0].position, 1)
 
     def test_landing_exactly_on_twelve_returns_to_start(self):
         game = new_game("Ana", "Bia")
-        game.places[0] = 8
+        game.players[0].position = 8
         with quiet():
             game.roll(4)
-        self.assertEqual(game.places[0], 0)
+        self.assertEqual(game.players[0].position, 0)
 
     def test_roll_consumes_one_question_of_the_landing_category(self):
         game = new_game("Ana", "Bia")

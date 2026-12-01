@@ -10,7 +10,7 @@ class TestCorrectAnswer(unittest.TestCase):
         game = new_game("Ana", "Bia")
         with quiet():
             game.was_correctly_answered()
-        self.assertEqual(game.purses[0], 1)
+        self.assertEqual(game.players[0].coins, 1)
 
     def test_correct_answer_advances_turn(self):
         game = new_game("Ana", "Bia")
@@ -41,8 +41,8 @@ class TestWrongAnswer(unittest.TestCase):
         game = new_game("Ana", "Bia")
         with quiet():
             game.wrong_answer()
-        self.assertTrue(game.in_penalty_box[0])
-        self.assertFalse(game.in_penalty_box[1])
+        self.assertTrue(game.players[0].in_penalty_box)
+        self.assertFalse(game.players[1].in_penalty_box)
 
     def test_wrong_answer_advances_turn(self):
         game = new_game("Ana", "Bia")
@@ -70,13 +70,13 @@ class TestWrongAnswer(unittest.TestCase):
 class TestPenaltyBox(unittest.TestCase):
     def setUp(self):
         self.game = new_game("Ana", "Bia")
-        self.game.in_penalty_box[0] = True
+        self.game.players[0].in_penalty_box = True
 
     def test_even_roll_keeps_player_in_penalty_box(self):
         with quiet():
             self.game.roll(2)
         self.assertFalse(self.game.is_getting_out_of_penalty_box)
-        self.assertEqual(self.game.places[0], 0)
+        self.assertEqual(self.game.players[0].position, 0)
 
     def test_even_roll_asks_no_question(self):
         with quiet():
@@ -87,21 +87,21 @@ class TestPenaltyBox(unittest.TestCase):
         with quiet():
             self.game.roll(1)
         self.assertTrue(self.game.is_getting_out_of_penalty_box)
-        self.assertEqual(self.game.places[0], 1)
+        self.assertEqual(self.game.players[0].position, 1)
 
     def test_correct_answer_after_even_roll_gives_no_coin(self):
         with quiet():
             self.game.roll(2)
             result = self.game.was_correctly_answered()
         self.assertTrue(result)
-        self.assertEqual(self.game.purses[0], 0)
+        self.assertEqual(self.game.players[0].coins, 0)
         self.assertEqual(self.game.current_player, 1)
 
     def test_correct_answer_after_odd_roll_gives_coin(self):
         with quiet():
             self.game.roll(1)
             self.game.was_correctly_answered()
-        self.assertEqual(self.game.purses[0], 1)
+        self.assertEqual(self.game.players[0].coins, 1)
         self.assertEqual(self.game.current_player, 1)
 
     def test_exit_message_uses_correct_spelling(self):
@@ -118,27 +118,27 @@ class TestPenaltyBox(unittest.TestCase):
         with quiet():
             self.game.roll(1)
             self.game.was_correctly_answered()
-        self.assertTrue(self.game.in_penalty_box[0])
+        self.assertTrue(self.game.players[0].in_penalty_box)
 
 
 class TestWinning(unittest.TestCase):
     def test_sixth_coin_ends_the_game(self):
         game = new_game("Ana", "Bia")
-        game.purses[0] = 5  # definir DEPOIS de add()
+        game.players[0].coins = 5 # definir DEPOIS de add()
         with quiet():
             result = game.was_correctly_answered()
         self.assertFalse(result)
 
     def test_fifth_coin_does_not_end_the_game(self):
         game = new_game("Ana", "Bia")
-        game.purses[0] = 4
+        game.players[0].coins = 4
         with quiet():
             result = game.was_correctly_answered()
         self.assertTrue(result)
 
     def test_turn_still_advances_when_someone_wins(self):
         game = new_game("Ana", "Bia")
-        game.purses[0] = 5
+        game.players[0].coins = 5
         with quiet():
             game.was_correctly_answered()
         self.assertEqual(game.current_player, 1)

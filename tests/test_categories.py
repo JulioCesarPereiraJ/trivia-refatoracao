@@ -14,5 +14,5 @@ class TestCategories(unittest.TestCase):
         game = new_game("Ana")
         for position, category in enumerate(EXPECTED):
             with self.subTest(position=position):
-                game.places[0] = position
+                game.players[0].position = position
                 self.assertEqual(game._current_category, category)
