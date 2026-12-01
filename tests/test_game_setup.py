@@ -9,7 +9,7 @@ from trivia.game import Game
 class TestGameSetup(unittest.TestCase):
     def test_add_registers_player_name(self):
         game = new_game("Ana")
-        self.assertEqual(game.players[0], "Ana")
+        self.assertEqual(game.players[0].name, "Ana")
 
     def test_add_returns_true(self):
         game = Game()

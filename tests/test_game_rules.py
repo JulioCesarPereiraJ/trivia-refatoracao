@@ -76,7 +76,7 @@ class TestPenaltyBox(unittest.TestCase):
         with quiet():
             self.game.roll(2)
         self.assertFalse(self.game.is_getting_out_of_penalty_box)
-        self.assertEqual(self.game.places[0], 0)
+        self.assertEqual(self.game.players[0].position, 0)
 
     def test_even_roll_asks_no_question(self):
         with quiet():
@@ -87,7 +87,7 @@ class TestPenaltyBox(unittest.TestCase):
         with quiet():
             self.game.roll(1)
         self.assertTrue(self.game.is_getting_out_of_penalty_box)
-        self.assertEqual(self.game.places[0], 1)
+        self.assertEqual(self.game.players[0].position, 1)
 
     def test_correct_answer_after_even_roll_gives_no_coin(self):
         with quiet():
