@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 from .player import Player
+
 BOARD_SIZE = 12
+CATEGORIES = ("Pop", "Science", "Sports", "Rock")
+
+
 class Game:
     def __init__(self):
         self.players = []
@@ -36,10 +40,17 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
+    @property
+    def _active_player(self):
+        return self.players[self.current_player]
+
+    def _next_player(self):
+        self.current_player = (self.current_player + 1) % len(self.players)
+
     def _move_player(self, roll):
         player = self._active_player
         player.position = (player.position + roll) % BOARD_SIZE
-        
+
     def roll(self, roll):
         player = self._active_player
         print("%s is the current player" % player.name)
@@ -73,17 +84,7 @@ class Game:
 
     @property
     def _current_category(self):
-        position = self._active_player.position
-        if position == 0: return 'Pop'
-        if position == 4: return 'Pop'
-        if position == 8: return 'Pop'
-        if position == 1: return 'Science'
-        if position == 5: return 'Science'
-        if position == 9: return 'Science'
-        if position == 2: return 'Sports'
-        if position == 6: return 'Sports'
-        if position == 10: return 'Sports'
-        return 'Rock'
+        return CATEGORIES[self._active_player.position % len(CATEGORIES)]
 
     def was_correctly_answered(self):
         player = self._active_player
@@ -104,11 +105,7 @@ class Game:
                 self._next_player()
 
                 return True
-
-
-
         else:
-
             print("Answer was corrent!!!!")
             player.coins += 1
             print(player.name + \
