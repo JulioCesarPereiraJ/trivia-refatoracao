@@ -52,25 +52,19 @@ class Game:
         print("They have rolled a %s" % roll)
 
         if player.in_penalty_box:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
-
-                print("%s is getting out of the penalty box" % player.name)
-                self._move_player(roll)
-
-                print(player.name + '\'s new location is ' + str(player.position))
-                print("The category is %s" % self._current_category)
-                self._ask_question()
-            else:
+            if roll % 2 == 0:
                 print("%s is not getting out of the penalty box" % player.name)
                 self.is_getting_out_of_penalty_box = False
-        else:
-            self._move_player(roll)
+                return
 
-            print(player.name + '\'s new location is ' + str(player.position))
-            print("The category is %s" % self._current_category)
-            self._ask_question()
-
+            self.is_getting_out_of_penalty_box = True
+            print("%s is getting out of the penalty box" % player.name)
+        
+        self._move_player(roll)
+        print(player.name + '\'s new location is ' + str(player.position))
+        print("The category is %s" % self._current_category)
+        self._ask_question()
+        
     def _ask_question(self):
         questions_by_category = {
             "Pop": self.pop_questions,
