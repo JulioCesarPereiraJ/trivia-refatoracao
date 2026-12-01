@@ -3,28 +3,23 @@ from .player import Player
 
 BOARD_SIZE = 12
 CATEGORIES = ("Pop", "Science", "Sports", "Rock")
-
+QUESTIONS_PER_CATEGORY = 50
 
 class Game:
     def __init__(self):
         self.players = []
-        self.pop_questions = []
-        self.science_questions = []
-        self.sports_questions = []
-        self.rock_questions = []
 
+        self.pop_questions = self._build_questions("Pop")
+        self.science_questions = self._build_questions("Science")
+        self.sports_questions = self._build_questions("Sports")
+        self.rock_questions = self._build_questions("Rock")
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
-        for i in range(50):
-            self.pop_questions.append("Pop Question %s" % i)
-            self.science_questions.append("Science Question %s" % i)
-            self.sports_questions.append("Sports Question %s" % i)
-            self.rock_questions.append(self.create_rock_question(i))
-
-    def create_rock_question(self, index):
-        return "Rock Question %s" % index
-
+    @staticmethod
+    def _build_questions(category):
+        return ["%s Question %s" % (category, i) for i in range(QUESTIONS_PER_CATEGORY)]
+    
     def is_playable(self):
         return self.how_many_players >= 2
 
