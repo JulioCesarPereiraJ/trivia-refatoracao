@@ -42,6 +42,9 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
+    def _next_player(self):
+        self.current_player = (self.current_player + 1 ) % len(self.players)
+
     def roll(self, roll):
         print("%s is the current player" % self.players[self.current_player])
         print("They have rolled a %s" % roll)
@@ -104,13 +107,12 @@ class Game:
                     ' Gold Coins.')
 
                 winner = self._did_player_win()
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
 
                 return winner
             else:
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
+
                 return True
 
 
@@ -125,8 +127,7 @@ class Game:
                 ' Gold Coins.')
 
             winner = self._did_player_win()
-            self.current_player += 1
-            if self.current_player == len(self.players): self.current_player = 0
+            self._next_player()
 
             return winner
 
@@ -135,8 +136,7 @@ class Game:
         print(self.players[self.current_player] + " was sent to the penalty box")
         self.in_penalty_box[self.current_player] = True
 
-        self.current_player += 1
-        if self.current_player == len(self.players): self.current_player = 0
+        self._next_player()
         return True
 
     def _did_player_win(self):
