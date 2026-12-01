@@ -77,10 +77,13 @@ class Game:
             self._ask_question()
 
     def _ask_question(self):
-        if self._current_category == 'Pop': print(self.pop_questions.pop(0))
-        if self._current_category == 'Science': print(self.science_questions.pop(0))
-        if self._current_category == 'Sports': print(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': print(self.rock_questions.pop(0))
+        questions_by_category = {
+            "Pop": self.pop_questions,
+            "Science": self.science_questions,
+            "Sports": self.sports_questions,
+            "Rock": self.rock_questions
+        }
+        print(questions_by_category[self._current_category].pop(0))
 
     @property
     def _current_category(self):
