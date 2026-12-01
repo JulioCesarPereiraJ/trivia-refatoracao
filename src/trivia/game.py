@@ -4,9 +4,6 @@ from .player import Player
 class Game:
     def __init__(self):
         self.players = []
-        
-        self.in_penalty_box = [0] * 6
-
         self.pop_questions = []
         self.science_questions = []
         self.sports_questions = []
@@ -29,8 +26,6 @@ class Game:
 
     def add(self, player_name):
         self.players.append(Player(name=player_name))
-        
-        self.in_penalty_box[self.how_many_players] = False
 
         print(player_name + " was added")
         print("They are player number %s" % len(self.players))
@@ -50,7 +45,7 @@ class Game:
         print("%s is the current player" % player.name)
         print("They have rolled a %s" % roll)
 
-        if self.in_penalty_box[self.current_player]:
+        if player.in_penalty_box:
             if roll % 2 != 0:
                 self.is_getting_out_of_penalty_box = True
 
@@ -96,7 +91,7 @@ class Game:
 
     def was_correctly_answered(self):
         player = self._active_player
-        if self.in_penalty_box[self.current_player]:
+        if player.in_penalty_box:
             if self.is_getting_out_of_penalty_box:
                 print('Answer was correct!!!!')
                 player.coins += 1
@@ -136,7 +131,7 @@ class Game:
         player = self._active_player
         print('Question was incorrectly answered')
         print(player.name + " was sent to the penalty box")
-        self.in_penalty_box[self.current_player] = True
+        player.in_penalty_box = True
 
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0

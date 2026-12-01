@@ -29,6 +29,10 @@ class TestGameSetup(unittest.TestCase):
     def test_how_many_players_counts_registered_players(self):
         self.assertEqual(new_game("Ana", "Bia", "Caio").how_many_players, 3)
 
+    def test_six_players_can_be_added(self):
+        # O legado lançava IndexError no 6º jogador (listas de tamanho 6).
+        self.assertEqual(new_game("A", "B", "C", "D", "E", "F").how_many_players, 6)
+
     def test_one_player_is_not_enough(self):
         self.assertFalse(new_game("Ana").is_playable())
 

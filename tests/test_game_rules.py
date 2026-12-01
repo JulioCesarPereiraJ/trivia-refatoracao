@@ -41,8 +41,8 @@ class TestWrongAnswer(unittest.TestCase):
         game = new_game("Ana", "Bia")
         with quiet():
             game.wrong_answer()
-        self.assertTrue(game.in_penalty_box[0])
-        self.assertFalse(game.in_penalty_box[1])
+        self.assertTrue(game.players[0].in_penalty_box)
+        self.assertFalse(game.players[1].in_penalty_box)
 
     def test_wrong_answer_advances_turn(self):
         game = new_game("Ana", "Bia")
@@ -70,7 +70,7 @@ class TestWrongAnswer(unittest.TestCase):
 class TestPenaltyBox(unittest.TestCase):
     def setUp(self):
         self.game = new_game("Ana", "Bia")
-        self.game.in_penalty_box[0] = True
+        self.game.players[0].in_penalty_box = True
 
     def test_even_roll_keeps_player_in_penalty_box(self):
         with quiet():
@@ -118,7 +118,7 @@ class TestPenaltyBox(unittest.TestCase):
         with quiet():
             self.game.roll(1)
             self.game.was_correctly_answered()
-        self.assertTrue(self.game.in_penalty_box[0])
+        self.assertTrue(self.game.players[0].in_penalty_box)
 
 
 class TestWinning(unittest.TestCase):
