@@ -4,6 +4,7 @@ from .player import Player
 BOARD_SIZE = 12
 CATEGORIES = ("Pop", "Science", "Sports", "Rock")
 QUESTIONS_PER_CATEGORY = 50
+COINS_TO_WIN = 6
 
 class Game:
     def __init__(self):
@@ -80,35 +81,22 @@ class Game:
 
     def was_correctly_answered(self):
         player = self._active_player
+        
+        if player.in_penalty_box and not self.is_getting_out_of_penalty_box:
+            self._next_player()
+            return True
+
         if player.in_penalty_box:
-            if self.is_getting_out_of_penalty_box:
-                print('Answer was correct!!!!')
-                player.coins += 1
-                print(player.name + \
-                    ' now has ' + \
-                    str(player.coins) + \
-                    ' Gold Coins.')
-
-                winner = self._did_player_win()
-                self._next_player()
-
-                return winner
-            else:
-                self._next_player()
-
-                return True
+            print('Answer was correct!!!!')
         else:
             print("Answer was corrent!!!!")
-            player.coins += 1
-            print(player.name + \
-                ' now has ' + \
-                str(player.coins) + \
-                ' Gold Coins.')
-
-            winner = self._did_player_win()
-            self._next_player()
-
-            return winner
+            
+        player.coins += 1
+        print(player.name + ' now has ' + str(player.coins) + ' Gold Coins.')
+        
+        game_continues = self._game_continues()
+        self._next_player()
+        return game_continues
 
     def wrong_answer(self):
         player = self._active_player
@@ -119,8 +107,8 @@ class Game:
         self._next_player()
         return True
 
-    def _did_player_win(self):
-        return not (self._active_player.coins == 6)
+    def _game_continues(self):
+        return self._active_player.coins != COINS_TO_WIN
 
 
 from random import randrange
