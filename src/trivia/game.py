@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 from .player import Player
 
+BOARD_SIZE = 12
+CATEGORIES = ("Pop", "Science", "Sports", "Rock")
+QUESTIONS_PER_CATEGORY = 50
+
 class Game:
     def __init__(self):
         self.players = []
-        self.pop_questions = []
-        self.science_questions = []
-        self.sports_questions = []
-        self.rock_questions = []
 
+        self.pop_questions = self._build_questions("Pop")
+        self.science_questions = self._build_questions("Science")
+        self.sports_questions = self._build_questions("Sports")
+        self.rock_questions = self._build_questions("Rock")
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
-        for i in range(50):
-            self.pop_questions.append("Pop Question %s" % i)
-            self.science_questions.append("Science Question %s" % i)
-            self.sports_questions.append("Sports Question %s" % i)
-            self.rock_questions.append(self.create_rock_question(i))
-
-    def create_rock_question(self, index):
-        return "Rock Question %s" % index
-
+    @staticmethod
+    def _build_questions(category):
+        return ["%s Question %s" % (category, i) for i in range(QUESTIONS_PER_CATEGORY)]
+    
     def is_playable(self):
         return self.how_many_players >= 2
 
@@ -40,6 +39,13 @@ class Game:
     def _active_player(self):
         return self.players[self.current_player]
 
+    def _next_player(self):
+        self.current_player = (self.current_player + 1) % len(self.players)
+
+    def _move_player(self, roll):
+        player = self._active_player
+        player.position = (player.position + roll) % BOARD_SIZE
+
     def roll(self, roll):
         player = self._active_player
         print("%s is the current player" % player.name)
@@ -50,9 +56,7 @@ class Game:
                 self.is_getting_out_of_penalty_box = True
 
                 print("%s is getting out of the penalty box" % player.name)
-                player.position = player.position + roll
-                if player.position > 11:
-                    player.position = player.position - 12
+                self._move_player(roll)
 
                 print(player.name + '\'s new location is ' + str(player.position))
                 print("The category is %s" % self._current_category)
@@ -61,33 +65,24 @@ class Game:
                 print("%s is not getting out of the penalty box" % player.name)
                 self.is_getting_out_of_penalty_box = False
         else:
-            player.position = player.position + roll
-            if player.position > 11:
-                player.position = player.position - 12
+            self._move_player(roll)
 
             print(player.name + '\'s new location is ' + str(player.position))
             print("The category is %s" % self._current_category)
             self._ask_question()
 
     def _ask_question(self):
-        if self._current_category == 'Pop': print(self.pop_questions.pop(0))
-        if self._current_category == 'Science': print(self.science_questions.pop(0))
-        if self._current_category == 'Sports': print(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': print(self.rock_questions.pop(0))
+        questions_by_category = {
+            "Pop": self.pop_questions,
+            "Science": self.science_questions,
+            "Sports": self.sports_questions,
+            "Rock": self.rock_questions
+        }
+        print(questions_by_category[self._current_category].pop(0))
 
     @property
     def _current_category(self):
-        position = self._active_player.position
-        if position == 0: return 'Pop'
-        if position == 4: return 'Pop'
-        if position == 8: return 'Pop'
-        if position == 1: return 'Science'
-        if position == 5: return 'Science'
-        if position == 9: return 'Science'
-        if position == 2: return 'Sports'
-        if position == 6: return 'Sports'
-        if position == 10: return 'Sports'
-        return 'Rock'
+        return CATEGORIES[self._active_player.position % len(CATEGORIES)]
 
     def was_correctly_answered(self):
         player = self._active_player
@@ -101,19 +96,14 @@ class Game:
                     ' Gold Coins.')
 
                 winner = self._did_player_win()
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
 
                 return winner
             else:
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
+
                 return True
-
-
-
         else:
-
             print("Answer was corrent!!!!")
             player.coins += 1
             print(player.name + \
@@ -122,8 +112,7 @@ class Game:
                 ' Gold Coins.')
 
             winner = self._did_player_win()
-            self.current_player += 1
-            if self.current_player == len(self.players): self.current_player = 0
+            self._next_player()
 
             return winner
 
@@ -133,8 +122,7 @@ class Game:
         print(player.name + " was sent to the penalty box")
         player.in_penalty_box = True
 
-        self.current_player += 1
-        if self.current_player == len(self.players): self.current_player = 0
+        self._next_player()
         return True
 
     def _did_player_win(self):
