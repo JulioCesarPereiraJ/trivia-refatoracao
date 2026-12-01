@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from .player import Player
 
 class Game:
     def __init__(self):
