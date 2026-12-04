@@ -1,15 +1,21 @@
+from collections.abc import Callable
 from random import randrange
 from .game import Game
 
 PLAYERS = ("Chet", "Pat", "Sue")
 
-def roll_die():
+def roll_die() -> int:
     return randrange(5) + 1
 
-def is_wrong_answer():
+def is_wrong_answer() -> bool:
     return randrange(9) == 7
 
-def play(game, next_roll=roll_die, answers_wrong=is_wrong_answer):
+def play(
+    game: Game,
+    next_roll: Callable[[], int] = roll_die,
+    answers_wrong: Callable[[], bool] = is_wrong_answer,
+) -> None:
+    """Executa a partida até alguém chegar a seis moedas."""
     while True:
         game.roll(next_roll())
         
@@ -21,7 +27,8 @@ def play(game, next_roll=roll_die, answers_wrong=is_wrong_answer):
         if not not_a_winner:
             break
         
-def main():
+def main() -> None:
+    """Ponto de entrada: partida aleatória com Chet, Pat e Sue."""
     game = Game()
     for name in PLAYERS:
         game.add(name)
