@@ -7,6 +7,8 @@ QUESTIONS_PER_CATEGORY = 50
 COINS_TO_WIN = 6
 
 class Game:
+    """Partida de Trivia: jogadores, turnos, perguntas, penalidade e vitória."""
+
     def __init__(self) -> None:
         self.players: list[Player] = []
 
@@ -22,9 +24,11 @@ class Game:
         return ["%s Question %s" % (category, i) for i in range(QUESTIONS_PER_CATEGORY)]
     
     def is_playable(self) -> bool:
+        """A partida precisa de pelo menos dois jogadores."""
         return self.how_many_players >= 2
 
     def add(self, player_name: str) -> bool:
+        """Cadastra um jogador. Sempre devolve True (contrato do legado)."""
         self.players.append(Player(name=player_name))
 
         print(player_name + " was added")
@@ -48,6 +52,7 @@ class Game:
         player.position = (player.position + roll) % BOARD_SIZE
 
     def roll(self, roll: int) -> None:
+        """Joga o dado para o jogador da vez: sai da penalidade (ímpar), move e pergunta."""
         player = self._active_player
         print("%s is the current player" % player.name)
         print("They have rolled a %s" % roll)
@@ -80,6 +85,7 @@ class Game:
         return CATEGORIES[self._active_player.position % len(CATEGORIES)]
 
     def was_correctly_answered(self) -> bool:
+        """Resposta correta. Devolve True se a partida continua e False se alguém venceu."""
         player = self._active_player
         
         if player.in_penalty_box and not self.is_getting_out_of_penalty_box:
@@ -99,6 +105,7 @@ class Game:
         return game_continues
 
     def wrong_answer(self) -> bool:
+        """Resposta errada: o jogador vai para a penalidade. Devolve sempre True."""
         player = self._active_player
         print('Question was incorrectly answered')
         print(player.name + " was sent to the penalty box")

@@ -15,6 +15,7 @@ def play(
     next_roll: Callable[[], int] = roll_die,
     answers_wrong: Callable[[], bool] = is_wrong_answer,
 ) -> None:
+    """Executa a partida até alguém chegar a seis moedas."""
     while True:
         game.roll(next_roll())
         
@@ -27,6 +28,7 @@ def play(
             break
         
 def main() -> None:
+    """Ponto de entrada: partida aleatória com Chet, Pat e Sue."""
     game = Game()
     for name in PLAYERS:
         game.add(name)
