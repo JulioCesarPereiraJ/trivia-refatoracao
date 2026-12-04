@@ -34,3 +34,25 @@ Todo trabalho entra em `develop` por Pull Request, com revisão de outro integra
 - JOAO PEDRO GONZAGA CARDOSO
 - JULIO CESAR PEREIRA JUNIOR
 - NILO CALVIN VIEIRA DOS SANTOS
+
+## Como executar
+
+Requisito: Python 3.12 ou superior.
+
+Localmente, a partir da raiz do repositório:
+
+```powershell
+# Windows (PowerShell)
+$env:PYTHONPATH = "src"; python -m trivia.main
+```
+
+```bash
+# Linux / macOS
+PYTHONPATH=src python -m trivia.main
+```
+
+## Testes
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
